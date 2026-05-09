@@ -5,6 +5,7 @@ from django.http import HttpRequest
 from rest_framework import generics
 from users.serializers import MyUserCreateSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
+from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiExample
 
 
 class MeView(APIView):
@@ -21,7 +22,12 @@ class MeView(APIView):
 
 class RegisterView(generics.CreateAPIView):
     serializer_class = MyUserCreateSerializer
-
+    
+    @extend_schema(
+            summary='Register new user',
+            description='Yangi user ro\'yxatga yosish. Otp kerak emas',
+            responses={200: MyUserCreateSerializer}
+    )
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)

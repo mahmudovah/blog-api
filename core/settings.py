@@ -43,14 +43,16 @@ INSTALLED_APPS = [
     'users',
     # third part
     'rest_framework',
-    'rest_framework_simplejwt'
+    'rest_framework_simplejwt',
+    'drf_spectacular',
 
 ]
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES':[
         'rest_framework_simplejwt.authentication.JWTAuthentication'
-    ]
+    ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 from datetime import timedelta
@@ -58,6 +60,12 @@ from datetime import timedelta
 SIMLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=20),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=2)
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE' : 'blog API',
+    'DESCRIPTION' : 'Bu API haqida hujjat',
+    'VERSION' : '1.0.0'
 }
 
 MIDDLEWARE = [
